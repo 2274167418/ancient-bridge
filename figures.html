@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杰出人物 - 中国古代桥梁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #CD853F;
+            --dark-color: #3E2723;
+            --light-color: #F5F5DC;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 16px auto 0;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6D3511;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #C19A6B;
+            transform: translateY(-2px);
+        }
+        
+        .figure-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .figure-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .figure-card img {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .quote-card {
+            background-color: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            position: relative;
+        }
+        
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.3);
+            font-family: Georgia, serif;
+        }
+        
+        .timeline {
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 2rem;
+            }
+            
+            .timeline-item::before {
+                left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bridge-water text-3xl text-amber-800"></i>
+                    <span class="text-2xl font-bold text-gray-800">中国古代桥梁</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                    <a href="achievements.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+                    <a href="figures.html" class="nav-link text-amber-800 font-medium">杰出人物</a>
+                    <a href="books.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">古籍专著</a>
+                    <a href="heritage.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                <a href="achievements.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+                <a href="figures.html" class="block py-2 text-amber-800 font-medium">杰出人物</a>
+                <a href="books.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">古籍专著</a>
+                <a href="heritage.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="py-24 bg-amber-50">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-4" data-aos="fade-up">中国古代桥梁的杰出人物</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">探寻那些为中国古代桥梁发展做出卓越贡献的能工巧匠和科学家</p>
+        </div>
+    </section>
+
+    <!-- 古代桥梁人物 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4" id="古代桥梁人物">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">古代桥梁大师</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- 李春 -->
+                <div class="figure-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="image/lichun.webp" alt="李春" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">李春</h3>
+                        <p class="text-gray-500 mb-4">隋朝 · 赵州桥设计者</p>
+                        <p class="text-gray-600 mb-4">李春是隋朝著名的桥梁工匠，他设计并建造了赵州桥（安济桥），这是世界上现存最早的敞肩石拱桥，被誉为"天下第一桥"。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">约581-618年</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showFigureDetail('lichun')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 蔡襄 -->
+                <div class="figure-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="image/caixiang.jpg" alt="蔡襄" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">蔡襄</h3>
+                        <p class="text-gray-500 mb-4">北宋 · 洛阳桥主持建造者</p>
+                        <p class="text-gray-600 mb-4">蔡襄是北宋时期的政治家、书法家和水利专家，他主持建造了泉州洛阳桥，发明了"筏形基础"和"种蛎固基"等创新技术。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">1012-1067年</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showFigureDetail('caixiang')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 余靖 -->
+                <div class="figure-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="image/yujing.jpg" alt="余靖" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">余靖</h3>
+                        <p class="text-gray-500 mb-4">北宋 · 广济桥设计者</p>
+                        <p class="text-gray-600 mb-4">余靖是北宋时期的政治家和工程师，他设计了潮州广济桥（湘子桥），这是世界上最早的启闭式桥梁，集梁桥、浮桥、拱桥于一体。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">1000-1064年</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showFigureDetail('yujing')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 更多人物 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 陈希亮 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">陈希亮</h4>
+                    <p class="text-gray-500 text-center mb-2">北宋 · 虹桥设计者</p>
+                    <p class="text-gray-600 text-sm">发明了木拱虹桥，解决了在宽阔河流上建造大跨度桥梁的难题。</p>
+                </div>
+                
+                <!-- 李诫 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">李诫</h4>
+                    <p class="text-gray-500 text-center mb-2">北宋 · 《营造法式》作者</p>
+                    <p class="text-gray-600 text-sm">编写了《营造法式》，其中详细记载了桥梁建筑的技术规范和标准。</p>
+                </div>
+                
+                <!-- 茅以升 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">茅以升</h4>
+                    <p class="text-gray-500 text-center mb-2">现代 · 桥梁专家</p>
+                    <p class="text-gray-600 text-sm">中国现代桥梁工程的奠基人，对中国古代桥梁进行了深入研究。</p>
+                </div>
+                
+                <!-- 梁思成 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">梁思成</h4>
+                    <p class="text-gray-500 text-center mb-2">现代 · 建筑历史学家</p>
+                    <p class="text-gray-600 text-sm">对中国古代建筑（包括桥梁）进行了系统的调查和研究，著有相关著作。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 人物贡献时间线 -->
+    <section class="py-16 bg-amber-50" id="人物贡献时间线">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">桥梁发展时间线</h2>
+            
+            <div class="timeline">
+                <!-- 隋朝 -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:text-right">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">隋朝（581-618年）</h3>
+                            <p class="text-gray-600 mb-4">李春设计建造赵州桥，开创了敞肩拱结构的先河。</p>
+                            <p class="text-gray-600">赵州桥是世界上现存最早的敞肩石拱桥，比欧洲同类桥早了1200多年。</p>
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/08494a048f0ee54742b5dc86782adc02~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791271625&x-signature=GYdn%2BGrRsFvK1k9EeSdB1UDQoxM%3D" alt="赵州桥" class="rounded-lg shadow-lg w-full h-48 object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 北宋 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:order-1 order-2">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1367291860759216152~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791271625&x-signature=m54%2FEu6qb83pUPTlsCPJKbSUffo%3D" alt="洛阳桥" class="rounded-lg shadow-lg w-full h-48 object-cover">
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2 order-1">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">北宋（960-1127年）</h3>
+                            <p class="text-gray-600 mb-4">蔡襄主持建造洛阳桥，发明了"筏形基础"和"种蛎固基"技术。</p>
+                            <p class="text-gray-600">陈希亮发明木拱虹桥，余靖设计广济桥，李诫编写《营造法式》。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 明清 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:text-right">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">明清时期（1368-1912年）</h3>
+                            <p class="text-gray-600 mb-4">桥梁建筑技术进一步发展，建造了许多规模宏大、工艺精湛的桥梁。</p>
+                            <p class="text-gray-600">如北京卢沟桥、颐和园十七孔桥等，桥梁建筑更加注重艺术装饰。</p>
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/2530000742a90f612bd~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791271625&x-signature=%2By%2BBCx%2FV6mq4fApd1herPI0MDas%3D" alt="卢沟桥" class="rounded-lg shadow-lg w-full h-48 object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 现代 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:order-1 order-2">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/af9f7c9fdb0626c46aca18d13f32d543~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791271625&x-signature=1T3XJh%2Bl9ZKv%2FelUGHvBJlag4gM%3D" alt="现代桥梁" class="rounded-lg shadow-lg w-full h-48 object-cover">
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2 order-1">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">现代（1912年至今）</h3>
+                            <p class="text-gray-600 mb-4">茅以升、梁思成等学者对中国古代桥梁进行了深入研究和保护。</p>
+                            <p class="text-gray-600">现代桥梁技术在继承古代智慧的基础上，融合了现代科学技术，取得了举世瞩目的成就。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 人物名言 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4" id="人物名言">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">桥梁大师名言</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="quote-card p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-lg text-gray-800 italic mb-4">"造桥如做人，要扎实稳固，经得起时间的考验。"</p>
+                    <p class="text-right font-bold text-amber-800">— 李春</p>
+                </div>
+                
+                <div class="quote-card p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-lg text-gray-800 italic mb-4">"桥梁不仅是连接两岸的通道，更是连接人心的纽带。"</p>
+                    <p class="text-right font-bold text-amber-800">— 蔡襄</p>
+                </div>
+                
+                <div class="quote-card p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-lg text-gray-800 italic mb-4">"创新是桥梁发展的灵魂，只有不断创新，才能跨越更宽的河流。"</p>
+                    <p class="text-right font-bold text-amber-800">— 余靖</p>
+                </div>
+                
+                <div class="quote-card p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                    <p class="text-lg text-gray-800 italic mb-4">"中国古代桥梁是中华民族智慧的结晶，我们有责任将其传承和发扬。"</p>
+                    <p class="text-right font-bold text-amber-800">— 茅以升</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 人物详细信息模态框 -->
+    <div id="figure-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modal-title" class="text-2xl font-bold text-amber-800"></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="space-y-4">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-bridge-water text-3xl text-amber-500"></i>
+                        <span class="text-2xl font-bold">中国古代桥梁</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">探索中华优秀传统文化中的桥梁智慧，感受古代建筑技术的卓越成就。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weixin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-amber-500">首页</a></li>
+                        <li><a href="achievements.html" class="text-gray-400 hover:text-amber-500">科学成就</a></li>
+                        <li><a href="figures.html" class="text-gray-400 hover:text-amber-500">杰出人物</a></li>
+                        <li><a href="books.html" class="text-gray-400 hover:text-amber-500">古籍专著</a></li>
+                        <li><a href="heritage.html" class="text-gray-400 hover:text-amber-500">文化传承</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#古代桥梁人物" class="text-gray-400 hover:text-amber-500">古代桥梁人物</a></li>
+                        <li><a href="#人物贡献时间线" class="text-gray-400 hover:text-amber-500">人物贡献时间线</a></li>
+                        <li><a href="#人物名言" class="text-gray-400 hover:text-amber-500">人物名言</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">吉林省吉林市昌邑区翰林路77号</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">123-4567-8910</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">info@ancientbridges.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2026 中国古代桥梁. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化AOS动画
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+        
+        // 人物详细信息
+        const figureDetails = {
+            lichun: {
+                title: '李春 - 赵州桥之父',
+                content: `
+                    <img src="image/lichun.webp" alt="李春" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">人物简介</h4>
+                    <p class="text-gray-600 mb-4">李春，隋朝著名的桥梁工匠，赵州桥（安济桥）的设计者和建造者。他的生平事迹在史书中记载较少，但他留下的赵州桥却成为了中国古代桥梁建筑的杰出代表。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">主要成就</h4>
+                    <p class="text-gray-600 mb-4">李春设计并建造的赵州桥，是世界上现存最早的敞肩石拱桥，建于隋朝大业年间（公元605-618年）。这座桥全长64.4米，宽9.6米，主拱净跨37.02米，拱矢高7.23米，是当时世界上跨度最大的石拱桥。</p>
+                    
+                    <p class="text-gray-600 mb-4">赵州桥的创新之处在于采用了敞肩拱结构，即在主拱券的两肩上，各砌两个并列的小拱。这种结构不仅减轻了桥身自重，节省了材料，还增大了排水面积，减少了洪水对桥身的冲击力。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">技术贡献</h4>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>首创敞肩拱结构，比欧洲同类桥早了1200多年</li>
+                        <li>采用纵向并列砌筑法，使桥梁更加坚固耐用</li>
+                        <li>运用了"拱脚加深"技术，增强了桥梁的稳定性</li>
+                        <li>精心设计了桥面坡度，便于车马通行</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史影响</h4>
+                    <p class="text-gray-600">赵州桥建成后，历经1400多年的风雨沧桑，至今仍然完好无损，被誉为"天下第一桥"。它不仅是中国古代桥梁建筑的杰出代表，也是世界桥梁史上的瑰宝。李春的创新精神和精湛技艺，为中国古代桥梁建筑的发展做出了卓越贡献。</p>
+                `
+            },
+            caixiang: {
+                title: '蔡襄 - 洛阳桥的建造者',
+                content: `
+                    <img src="image/caixiang.jpg" alt="蔡襄" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">人物简介</h4>
+                    <p class="text-gray-600 mb-4">蔡襄（1012-1067年），字君谟，北宋时期的政治家、书法家和水利专家。他出生于福建仙游，宋仁宗天圣八年（1030年）进士及第，曾任福州知州、泉州知州、杭州知州等职。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">主要成就</h4>
+                    <p class="text-gray-600 mb-4">蔡襄在泉州任知州期间（1053-1056年），主持建造了洛阳桥（万安桥）。这座桥横跨洛阳江入海口，是中国古代第一座海港大石桥，也是世界上最早的筏形基础桥梁。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">技术创新</h4>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li><strong>筏形基础</strong>：在水下抛填大块石，形成一道横跨江底的矮石堤，然后在上面建造桥墩，解决了在松软地基上建桥的难题。</li>
+                        <li><strong>种蛎固基</strong>：在桥墩上养殖牡蛎，利用牡蛎的贝壳附着力，将松散的石块胶结在一起，增强了桥墩的稳定性。</li>
+                        <li><strong>浮运架梁</strong>：利用潮水涨落，将石梁浮运到桥墩上，解决了大型石梁的安装问题。</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史意义</h4>
+                    <p class="text-gray-600 mb-4">洛阳桥的建成，极大地促进了泉州港的繁荣和海上丝绸之路的发展。它不仅是中国古代桥梁建筑的杰作，也是中国古代海洋工程技术的典范。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">其他贡献</h4>
+                    <p class="text-gray-600">蔡襄不仅在桥梁建设方面成就卓著，还是北宋著名的书法家，与苏轼、黄庭坚、米芾并称为"宋四家"。他的书法作品《万安桥记》碑刻，既是珍贵的书法艺术作品，也是研究洛阳桥历史的重要资料。</p>
+                `
+            },
+            yujing: {
+                title: '余靖 - 广济桥的设计者',
+                content: `
+                    <img src="image/yujing.jpg" alt="余靖" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">人物简介</h4>
+                    <p class="text-gray-600 mb-4">余靖（1000-1064年），字安道，北宋时期的政治家、外交家和工程师。他出生于广东韶关，宋仁宗天圣二年（1024年）进士及第，曾任右正言、知制诰、桂州知州等职。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">主要成就</h4>
+                    <p class="text-gray-600 mb-4">余靖在潮州任知州期间（1053-1056年），设计并主持建造了广济桥（湘子桥）。这座桥横跨韩江，是世界上最早的启闭式桥梁，集梁桥、浮桥、拱桥于一体。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">创新设计</h4>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li><strong>启闭式结构</strong>：在桥墩之间用浮船连接，可开可合，既方便了船只通行，又解决了洪水期间的排洪问题。</li>
+                        <li><strong>多种桥型结合</strong>：结合了梁桥的稳定性、浮桥的灵活性和拱桥的美观性，是中国古代桥梁建筑的创新之作。</li>
+                        <li><strong>因地制宜</strong>：根据韩江的水文特点和通航需求，设计了独特的桥梁结构。</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史影响</h4>
+                    <p class="text-gray-600 mb-4">广济桥的建成，极大地促进了潮州地区的经济发展和文化交流。它不仅是中国古代桥梁建筑的杰作，也是世界桥梁史上的创新之作。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">其他贡献</h4>
+                    <p class="text-gray-600">余靖在政治和外交方面也有重要贡献。他曾多次出使辽国，为宋辽和平做出了努力。他还积极参与了范仲淹领导的"庆历新政"，主张改革弊政，振兴国家。</p>
+                `
+            }
+        };
+        
+        // 显示人物详细信息
+        function showFigureDetail(figureId) {
+            const modal = document.getElementById('figure-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            const figure = figureDetails[figureId];
+            if (figure) {
+                modalTitle.textContent = figure.title;
+                modalContent.innerHTML = figure.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            const modal = document.getElementById('figure-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 点击模态框外部关闭
+        document.getElementById('figure-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

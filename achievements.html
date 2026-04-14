@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科学成就 - 中国古代桥梁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #CD853F;
+            --dark-color: #3E2723;
+            --light-color: #F5F5DC;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 16px auto 0;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6D3511;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #C19A6B;
+            transform: translateY(-2px);
+        }
+        
+        .timeline-container {
+            position: relative;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary-color);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        .ancient-bg {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .ancient-card {
+            background-color: white;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .ancient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .timeline-line {
+                left: 2rem;
+            }
+            
+            .timeline-item::before {
+                left: 2rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bridge-water text-3xl text-amber-800"></i>
+                    <span class="text-2xl font-bold text-gray-800">中国古代桥梁</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                    <a href="achievements.html" class="nav-link text-amber-800 font-medium">科学成就</a>
+                    <a href="figures.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+                    <a href="books.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">古籍专著</a>
+                    <a href="heritage.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                <a href="achievements.html" class="block py-2 text-amber-800 font-medium">科学成就</a>
+                <a href="figures.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+                <a href="books.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">古籍专著</a>
+                <a href="heritage.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="py-24 ancient-bg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-4" data-aos="fade-up">中国古代桥梁的科学成就</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">探索中国古代桥梁的技术突破、工程智慧和自然科学应用</p>
+        </div>
+    </section>
+
+    <!-- 科学成就内容 -->
+    <section class="py-16 bg-white" id="科学成就内容">
+        <div class="container mx-auto px-4">
+            <div class="timeline-container mb-16">
+                <div class="hidden md:block timeline-line"></div>
+                
+                <!-- 时间点1：早期桥梁 -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:text-right">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">早期桥梁（远古-秦汉）</h3>
+                            <p class="text-gray-600 mb-4">早期桥梁主要为简单的木梁桥和浮桥，用于跨越小型河流和沟壑。</p>
+                            <p class="text-gray-600">秦汉时期，随着铁器的广泛使用和建筑技术的发展，石桥开始出现，如秦朝的栈道、汉代的石拱桥等。</p>
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <img src="image/桥2.jpg" alt="早期桥梁" class="rounded-lg shadow-lg w-full h-64 object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 时间点2：成熟时期 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:order-1 order-2">
+                            <img src="image/洛阳桥.jpg" alt="赵州桥" class="rounded-lg shadow-lg w-full h-64 object-cover">
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2 order-1">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">成熟时期（魏晋南北朝-隋唐）</h3>
+                            <p class="text-gray-600 mb-4">魏晋南北朝时期，石拱桥技术逐渐成熟。隋朝时期，李春设计建造的赵州桥标志着中国古代桥梁技术达到了新的高度。</p>
+                            <p class="text-gray-600">赵州桥采用敞肩拱结构，主拱净跨37.02米，拱矢高7.23米，是世界上现存最早的敞肩石拱桥，比欧洲同类桥早了1200多年。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 时间点3：鼎盛时期 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:text-right">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">鼎盛时期（宋元）</h3>
+                            <p class="text-gray-600 mb-4">宋元时期是中国古代桥梁发展的鼎盛时期，出现了许多著名的桥梁，如泉州洛阳桥、潮州湘子桥等。</p>
+                            <p class="text-gray-600">这一时期，桥梁建筑技术进一步创新，如洛阳桥的筏形基础和种蛎固基技术，湘子桥的启闭式结构等。</p>
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <img src="image/桥4.jpeg" alt="洛阳桥" class="rounded-lg shadow-lg w-full h-64 object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 时间点4：延续发展 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-6 md:mb-0 md:order-1 order-2">
+                            <img src="image/桥1.jpeg" alt="卢沟桥" class="rounded-lg shadow-lg w-full h-64 object-cover">
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-amber-800 rounded-full absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center hidden md:flex">
+                            <i class="fas fa-bridge-water text-white"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 md:order-2 order-1">
+                            <h3 class="text-2xl font-bold text-amber-800 mb-2">延续发展（明清）</h3>
+                            <p class="text-gray-600 mb-4">明清时期，中国古代桥梁技术继续发展，建造了许多规模宏大、工艺精湛的桥梁，如北京卢沟桥、颐和园十七孔桥等。</p>
+                            <p class="text-gray-600">这一时期的桥梁建筑更加注重艺术装饰，桥栏、桥墩等部位常雕刻精美的图案，体现了中国古代桥梁建筑的艺术成就。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 技术创新 -->
+            <div class="mb-16" id="技术创新">
+                <h3 class="text-2xl font-bold text-amber-800 mb-8 text-center" data-aos="fade-up">中国古代桥梁的技术创新</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 敞肩拱结构 -->
+                    <div class="ancient-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="p-6">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-archway text-amber-800 text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-amber-800 mb-2">敞肩拱结构</h4>
+                            <p class="text-gray-600">赵州桥首创的敞肩拱结构，在主拱券的两肩上，各砌两个并列的小拱，既减轻了桥身自重，节省了材料，又便于排洪，增加了美观。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 筏形基础 -->
+                    <div class="ancient-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="p-6">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-water text-amber-800 text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-amber-800 mb-2">筏形基础</h4>
+                            <p class="text-gray-600">洛阳桥采用的筏形基础技术，是在水下抛填大块石，形成一道横跨江底的矮石堤，然后在上面建造桥墩，解决了在松软地基上建桥的难题。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 种蛎固基 -->
+                    <div class="ancient-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="p-6">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-seedling text-amber-800 text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-amber-800 mb-2">种蛎固基</h4>
+                            <p class="text-gray-600">洛阳桥发明的种蛎固基技术，是在桥墩上养殖牡蛎，利用牡蛎的贝壳附着力，将松散的石块胶结在一起，增强了桥墩的稳定性。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 启闭式桥梁 -->
+                    <div class="ancient-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="p-6">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-exchange-alt text-amber-800 text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-amber-800 mb-2">启闭式桥梁</h4>
+                            <p class="text-gray-600">广济桥（湘子桥）采用的启闭式结构，是在桥墩之间用浮船连接，可开可合，既方便了船只通行，又解决了洪水期间的排洪问题。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 石梁桥技术 -->
+                    <div class="ancient-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="p-6">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-cubes text-amber-800 text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-amber-800 mb-2">石梁桥技术</h4>
+                            <p class="text-gray-600">中国古代石梁桥建造技术精湛，如福建安平桥，长达2070米，有"天下无桥长此桥"之称，展示了中国古代工匠在石梁桥建造方面的卓越成就。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 悬臂桥技术 -->
+                    <div class="ancient-card" data-aos="fade-up" data-aos-delay="600">
+                        <div class="p-6">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-balance-scale text-amber-800 text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-amber-800 mb-2">悬臂桥技术</h4>
+                            <p class="text-gray-600">中国古代悬臂桥技术，如四川泸定桥，采用铁索悬垂的方式，解决了在深谷、急流上建桥的难题，展示了中国古代桥梁建筑的创新精神。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3D模型展示 -->
+            <div data-aos="fade-up" id="桥梁3D模型展示">
+                <h3 class="text-2xl font-bold text-amber-800 mb-8 text-center">桥梁3D模型展示</h3>
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <div id="model-container" class="w-full h-96 bg-gray-100 rounded-lg"></div>
+                    <div class="mt-4 text-center">
+                        <p class="text-gray-600">赵州桥3D模型展示</p>
+                        <div class="flex justify-center gap-4 mt-2">
+                            <button id="rotate-left" class="btn-secondary px-4 py-2 rounded-lg text-white">
+                                <i class="fas fa-undo"></i> 向左旋转
+                            </button>
+                            <button id="rotate-right" class="btn-secondary px-4 py-2 rounded-lg text-white">
+                                向右旋转 <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-bridge-water text-3xl text-amber-500"></i>
+                        <span class="text-2xl font-bold">中国古代桥梁</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">探索中华优秀传统文化中的桥梁智慧，感受古代建筑技术的卓越成就。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weixin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-amber-500">首页</a></li>
+                        <li><a href="achievements.html" class="text-gray-400 hover:text-amber-500">科学成就</a></li>
+                        <li><a href="figures.html" class="text-gray-400 hover:text-amber-500">杰出人物</a></li>
+                        <li><a href="books.html" class="text-gray-400 hover:text-amber-500">古籍专著</a></li>
+                        <li><a href="heritage.html" class="text-gray-400 hover:text-amber-500">文化传承</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#科学成就内容" class="text-gray-400 hover:text-amber-500">科学成就内容</a></li>
+                        <li><a href="#技术创新" class="text-gray-400 hover:text-amber-500">技术创新</a></li>
+                        <li><a href="#桥梁3D模型展示" class="text-gray-400 hover:text-amber-500">桥梁3D模型</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">吉林省吉林市昌邑区翰林路77号</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">123-4567-8910</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">info@ancientbridges.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2026 中国古代桥梁. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化AOS动画
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 初始化Three.js场景
+            initThreeJS();
+        });
+        
+        // Three.js 3D模型展示
+        function initThreeJS() {
+            const container = document.getElementById('model-container');
+            
+            // 创建场景
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf5f5f5);
+            
+            // 创建相机
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // 创建渲染器
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            // 添加灯光
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(1, 1, 1);
+            scene.add(directionalLight);
+            
+            // 创建一个简单的赵州桥模型（简化版）
+            const bridgeGroup = new THREE.Group();
+            
+            // 桥面
+            const bridgeGeometry = new THREE.BoxGeometry(4, 0.2, 1);
+            const bridgeMaterial = new THREE.MeshPhongMaterial({ color: 0x8B4513 });
+            const bridge = new THREE.Mesh(bridgeGeometry, bridgeMaterial);
+            bridgeGroup.add(bridge);
+            
+            // 桥墩
+            const pierGeometry = new THREE.BoxGeometry(0.3, 0.8, 1);
+            const pierMaterial = new THREE.MeshPhongMaterial({ color: 0xD2B48C });
+            
+            const pier1 = new THREE.Mesh(pierGeometry, pierMaterial);
+            pier1.position.set(-1.5, -0.5, 0);
+            bridgeGroup.add(pier1);
+            
+            const pier2 = new THREE.Mesh(pierGeometry, pierMaterial);
+            pier2.position.set(0, -0.5, 0);
+            bridgeGroup.add(pier2);
+            
+            const pier3 = new THREE.Mesh(pierGeometry, pierMaterial);
+            pier3.position.set(1.5, -0.5, 0);
+            bridgeGroup.add(pier3);
+            
+            // 添加到场景
+            scene.add(bridgeGroup);
+            
+            // 动画
+            function animate() {
+                requestAnimationFrame(animate);
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // 旋转控制
+            document.getElementById('rotate-left').addEventListener('click', function() {
+                bridgeGroup.rotation.y -= Math.PI / 4;
+            });
+            
+            document.getElementById('rotate-right').addEventListener('click', function() {
+                bridgeGroup.rotation.y += Math.PI / 4;
+            });
+            
+            // 响应式调整
+            window.addEventListener('resize', function() {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+    </script>
+</body>
+</html>

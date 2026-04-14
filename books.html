@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古籍专著 - 中国古代桥梁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #CD853F;
+            --dark-color: #3E2723;
+            --light-color: #F5F5DC;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 16px auto 0;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6D3511;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #C19A6B;
+            transform: translateY(-2px);
+        }
+        
+        .book-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .book-card img {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .ancient-book {
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ancient-book::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(135deg, transparent 33.33%, var(--primary-color) 33.33%, var(--primary-color) 66.66%, transparent 66.66%);
+            background-size: 30px 20px;
+        }
+        
+        .scroll-container {
+            position: relative;
+        }
+        
+        .scroll {
+            background-color: #F5F5DC;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 30px;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .scroll::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 30px;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .seal {
+            width: 80px;
+            height: 80px;
+            background-color: #8B0000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            transform: rotate(15deg);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bridge-water text-3xl text-amber-800"></i>
+                    <span class="text-2xl font-bold text-gray-800">中国古代桥梁</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                    <a href="achievements.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+                    <a href="figures.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+                    <a href="books.html" class="nav-link text-amber-800 font-medium">古籍专著</a>
+                    <a href="heritage.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                <a href="achievements.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+                <a href="figures.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+                <a href="books.html" class="block py-2 text-amber-800 font-medium">古籍专著</a>
+                <a href="heritage.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="py-24 bg-amber-50">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-4" data-aos="fade-up">中国古代桥梁的古籍专著</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">探索记录中国古代桥梁技术和文化的重要文献资料</p>
+        </div>
+    </section>
+
+    <!-- 主要古籍 -->
+    <section class="py-16 bg-white" id="重要桥梁古籍">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">重要桥梁古籍</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- 营造法式 -->
+                <div class="book-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="image/营造法式.png" alt="营造法式" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">营造法式</h3>
+                        <p class="text-gray-500 mb-4">北宋 · 李诫 著</p>
+                        <p class="text-gray-600 mb-4">《营造法式》是北宋时期官方颁布的建筑设计、施工的规范书，其中详细记载了桥梁建筑的技术规范和标准。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">1103年颁布</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showBookDetail('yingzaofashi')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 清明上河图 -->
+                <div class="book-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="image/清明上河图.jpg" alt="清明上河图" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">清明上河图</h3>
+                        <p class="text-gray-500 mb-4">北宋 · 张择端 绘</p>
+                        <p class="text-gray-600 mb-4">《清明上河图》是北宋画家张择端创作的风俗画，其中生动描绘了北宋都城汴京的虹桥等桥梁建筑。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">北宋末年</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showBookDetail('qingmingshanghetu')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 水经注 -->
+                <div class="book-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="image/水经注.jpg" alt="水经注" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">水经注</h3>
+                        <p class="text-gray-500 mb-4">北魏 · 郦道元 著</p>
+                        <p class="text-gray-600 mb-4">《水经注》是北魏时期郦道元所著的地理名著，其中记载了许多古代桥梁的情况，是研究古代桥梁的重要资料。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">约515-527年</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showBookDetail('shuijingzhu')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 更多古籍 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 东京梦华录 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-book text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">东京梦华录</h4>
+                    <p class="text-gray-500 text-center mb-2">南宋 · 孟元老 著</p>
+                    <p class="text-gray-600 text-sm">记载了北宋都城汴京的城市风貌，包括一些桥梁的情况。</p>
+                </div>
+                
+                <!-- 梦溪笔谈 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-book text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">梦溪笔谈</h4>
+                    <p class="text-gray-500 text-center mb-2">北宋 · 沈括 著</p>
+                    <p class="text-gray-600 text-sm">记载了许多科技成就，包括一些桥梁建筑的技术细节。</p>
+                </div>
+                
+                <!-- 洛阳伽蓝记 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-book text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">洛阳伽蓝记</h4>
+                    <p class="text-gray-500 text-center mb-2">北魏 · 杨衒之 著</p>
+                    <p class="text-gray-600 text-sm">记载了北魏洛阳城的佛寺建筑，包括一些桥梁的情况。</p>
+                </div>
+                
+                <!-- 徐霞客游记 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-book text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">徐霞客游记</h4>
+                    <p class="text-gray-500 text-center mb-2">明 · 徐霞客 著</p>
+                    <p class="text-gray-600 text-sm">记载了作者游历各地的见闻，包括许多桥梁的情况。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 古籍内容展示 -->
+    <section class="py-16 bg-amber-50" id="古籍内容展示">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">古籍经典内容</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 营造法式内容 -->
+                <div class="scroll-container" data-aos="fade-up" data-aos-delay="100">
+                    <div class="scroll p-8 relative">
+                        <div class="seal">
+                            宋刻本
+                        </div>
+                        <h3 class="text-2xl font-bold text-amber-800 mb-4 text-center">《营造法式》· 桥梁制度</h3>
+                        <div class="space-y-4 text-gray-800">
+                            <p>凡造桥之制，有梁桥、拱桥、浮桥、索桥之属。</p>
+                            <p>梁桥之制：以石为墩，以木为梁，上覆以板，旁设以栏。</p>
+                            <p>拱桥之制：以石为券，券上覆以土，土上筑以路。券有单券、联券之异。</p>
+                            <p>浮桥之制：以船为墩，以木为梁，随水高下，可开可合。</p>
+                            <p>索桥之制：以铁为索，系于两岸，上铺以板，人行其上，如履平地。</p>
+                            <p>凡造桥墩，必深其基，固其址，以防倾圮。</p>
+                            <p>凡造桥券，必量其跨度，度其高下，以定券之大小。</p>
+                            <p>凡造桥栏，必坚其材，美其制，以壮观瞻。</p>
+                        </div>
+                        <div class="mt-6 text-right text-gray-600">
+                            —— 《营造法式·卷三十·桥梁制度》
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 清明上河图虹桥 -->
+                <div class="scroll-container" data-aos="fade-up" data-aos-delay="200">
+                    <div class="scroll p-8 relative">
+                        <div class="seal">
+                            真迹
+                        </div>
+                        <h3 class="text-2xl font-bold text-amber-800 mb-4 text-center">《清明上河图》· 虹桥描述</h3>
+                        <div class="space-y-4 text-gray-800">
+                            <p>虹桥者，汴京之要冲也。跨于汴河之上，连接两岸，车马行人往来如织。</p>
+                            <p>其桥无柱，以木为拱，形如飞虹，故曰虹桥。</p>
+                            <p>桥身如虹，横跨汴河，上可行车，下可通船。</p>
+                            <p>桥上商旅云集，店铺林立，有卖茶者，有卖酒者，有卖百货者，热闹非凡。</p>
+                            <p>桥下汴河，舟楫往来，有官船，有商船，有渔船，络绎不绝。</p>
+                            <p>春日清明，桥上行人如织，或骑马，或乘轿，或步行，皆着春装，喜气洋洋。</p>
+                            <p>虹桥之美，在于其结构之精巧，造型之优美，与周围景色之和谐。</p>
+                        </div>
+                        <div class="mt-6 text-right text-gray-600">
+                            —— 基于《清明上河图》画面描述
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 古籍中的桥梁技术 -->
+    <section class="py-16 bg-white" id="古籍中的桥梁技术">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">古籍中的桥梁技术</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 筏形基础 -->
+                <div class="ancient-book p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-water text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">筏形基础技术</h4>
+                    <p class="text-gray-800 mb-4">《泉州府志》记载："洛阳桥，初名万安桥，在府城东北二十里。宋皇祐五年，郡守蔡襄建。累石为址，植蛎于础，以固其基。"</p>
+                    <p class="text-gray-800">这种技术是在水下抛填大块石，形成一道横跨江底的矮石堤，然后在上面建造桥墩，解决了在松软地基上建桥的难题。</p>
+                </div>
+                
+                <!-- 种蛎固基 -->
+                <div class="ancient-book p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-seedling text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">种蛎固基技术</h4>
+                    <p class="text-gray-800 mb-4">《海物异名记》记载："蛎房，海味也，附石而生。蔡忠惠公造洛阳桥，虑其基不固，乃种蛎于础石间，蛎生而石胶，基遂固。"</p>
+                    <p class="text-gray-800">这种技术是在桥墩上养殖牡蛎，利用牡蛎的贝壳附着力，将松散的石块胶结在一起，增强了桥墩的稳定性。</p>
+                </div>
+                
+                <!-- 敞肩拱结构 -->
+                <div class="ancient-book p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-archway text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">敞肩拱结构</h4>
+                    <p class="text-gray-800 mb-4">《赵州志》记载："安济桥，俗名大石桥，在州南五里洨河上。隋匠李春造。桥有三券，券之两肩各有小券，以杀水势。"</p>
+                    <p class="text-gray-800">这种结构在主拱券的两肩上，各砌两个并列的小拱，既减轻了桥身自重，节省了材料，又便于排洪，增加了美观。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 古籍保护与研究 -->
+    <section class="py-16 bg-amber-50" id="古籍保护与研究">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">古籍保护与研究</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 古籍保护 -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">古籍保护</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-600 mb-4">中国古代桥梁古籍是珍贵的文化遗产，需要得到妥善保护。目前，主要的保护措施包括：</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>建立古籍数据库，对古籍进行数字化保存</li>
+                            <li>对珍贵古籍进行修复和保护</li>
+                            <li>加强对古籍的研究和整理</li>
+                            <li>培养专业的古籍保护人才</li>
+                            <li>加强国际合作，共同保护人类文化遗产</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 古籍研究 -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">古籍研究</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-600 mb-4">对中国古代桥梁古籍的研究，有助于我们了解古代桥梁技术的发展历程和文化内涵。目前，主要的研究方向包括：</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>古籍中桥梁技术的整理和研究</li>
+                            <li>古籍中桥梁文化的挖掘和研究</li>
+                            <li>古籍与考古发现的结合研究</li>
+                            <li>古籍的版本学和目录学研究</li>
+                            <li>古籍的数字化和信息化研究</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 古籍详细信息模态框 -->
+    <div id="book-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modal-title" class="text-2xl font-bold text-amber-800"></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="space-y-4">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-bridge-water text-3xl text-amber-500"></i>
+                        <span class="text-2xl font-bold">中国古代桥梁</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">探索中华优秀传统文化中的桥梁智慧，感受古代建筑技术的卓越成就。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weixin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-amber-500">首页</a></li>
+                        <li><a href="achievements.html" class="text-gray-400 hover:text-amber-500">科学成就</a></li>
+                        <li><a href="figures.html" class="text-gray-400 hover:text-amber-500">杰出人物</a></li>
+                        <li><a href="books.html" class="text-gray-400 hover:text-amber-500">古籍专著</a></li>
+                        <li><a href="heritage.html" class="text-gray-400 hover:text-amber-500">文化传承</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#重要桥梁古籍" class="text-gray-400 hover:text-amber-500">重要桥梁古籍</a></li>
+                        <li><a href="#古籍内容展示" class="text-gray-400 hover:text-amber-500">古籍内容展示</a></li>
+                        <li><a href="#古籍中的桥梁技术" class="text-gray-400 hover:text-amber-500">古籍中的桥梁技术</a></li>
+                        <li><a href="#古籍内容展示" class="text-gray-400 hover:text-amber-500">古籍内容展示</a></li>
+                        <li><a href="#古籍保护与研究" class="text-gray-400 hover:text-amber-500">古籍保护与研究</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">吉林省吉林市昌邑区翰林路77号</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">123-4567-8910</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">info@ancientbridges.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2026 中国古代桥梁. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化AOS动画
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+        
+        // 古籍详细信息
+        const bookDetails = {
+            yingzaofashi: {
+                title: '《营造法式》 - 中国古代建筑的百科全书',
+                content: `
+                    <img src="image/营造法式.png" alt="营造法式" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">基本信息</h4>
+                    <p class="text-gray-600 mb-4">《营造法式》是北宋时期官方颁布的建筑设计、施工的规范书，由李诫编修。全书共34卷，分为5个部分：释名、各作制度、功限、料例和图样。其中，各作制度部分详细记载了桥梁建筑的技术规范和标准。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">作者简介</h4>
+                    <p class="text-gray-600 mb-4">李诫（1035-1110年），字明仲，郑州管城（今河南郑州）人，北宋时期的建筑学家。他曾任将作监主簿、将作监丞、将作少监等职，负责宫廷建筑的设计和施工。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">主要内容</h4>
+                    <p class="text-gray-600 mb-4">《营造法式》中关于桥梁的内容主要集中在"石作制度"和"小木作制度"中，包括：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>桥梁的分类：梁桥、拱桥、浮桥、索桥等</li>
+                        <li>桥梁的结构：桥墩、桥台、桥面、桥栏等</li>
+                        <li>桥梁的材料：石材、木材、铁材等</li>
+                        <li>桥梁的施工方法：基础处理、构件制作、安装等</li>
+                        <li>桥梁的装饰：雕刻、绘画等</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史意义</h4>
+                    <p class="text-gray-600 mb-4">《营造法式》是中国古代最完整的建筑技术专著，也是世界上最早的建筑规范书之一。它不仅保存了大量古代建筑技术资料，而且对后世的建筑实践产生了深远的影响。</p>
+                    
+                    <p class="text-gray-600">《营造法式》中关于桥梁的记载，是研究中国古代桥梁技术的重要资料，对于了解中国古代桥梁的发展历程和技术成就具有重要价值。</p>
+                `
+            },
+            qingmingshanghetu: {
+                title: '《清明上河图》 - 北宋都城的桥梁画卷',
+                content: `
+                    <img src="image/清明上河图.jpg" alt="清明上河图" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">基本信息</h4>
+                    <p class="text-gray-600 mb-4">《清明上河图》是北宋画家张择端创作的风俗画，描绘了北宋都城汴京（今河南开封）清明时节的城市风貌和社会生活。画卷长528.7厘米，宽24.8厘米，是中国十大传世名画之一。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">作者简介</h4>
+                    <p class="text-gray-600 mb-4">张择端（约1085-1145年），字正道，东武（今山东诸城）人，北宋时期的画家。他擅长画风俗画，尤擅画舟车、市肆、桥梁、街道、城郭等。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">虹桥描绘</h4>
+                    <p class="text-gray-600 mb-4">《清明上河图》中最著名的桥梁是横跨汴河的虹桥。这座桥是一座木拱虹桥，结构精巧，造型优美。画卷中详细描绘了虹桥的结构和桥上的人物活动：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>虹桥的结构：采用木拱结构，无柱支撑，形如飞虹</li>
+                        <li>桥上的店铺：有卖茶的、卖酒的、卖百货的等</li>
+                        <li>桥上的行人：有骑马的、乘轿的、挑担的、步行的等</li>
+                        <li>桥下的船只：有官船、商船、渔船等，正在通过桥洞</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史价值</h4>
+                    <p class="text-gray-600 mb-4">《清明上河图》中的虹桥是研究北宋时期桥梁建筑的重要资料，它生动地展示了北宋时期木拱虹桥的结构和使用情况。</p>
+                    
+                    <p class="text-gray-600">此外，《清明上河图》还为我们提供了北宋时期城市生活的详细画面，对于研究北宋时期的社会、经济、文化等方面具有重要价值。</p>
+                `
+            },
+            shuijingzhu: {
+                title: '《水经注》 - 古代地理中的桥梁记载',
+                content: `
+                    <img src="image/水经注.jpg" alt="水经注" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">基本信息</h4>
+                    <p class="text-gray-600 mb-4">《水经注》是北魏时期郦道元所著的地理名著，是对《水经》的注释和补充。全书共40卷，记载了全国1252条河流的源流、支脉、流经地区、沿岸城市等情况。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">作者简介</h4>
+                    <p class="text-gray-600 mb-4">郦道元（约470-527年），字善长，范阳涿县（今河北涿州）人，北魏时期的地理学家、散文家。他曾任御史中尉、关右大使等职，后被叛将萧宝夤杀害。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">桥梁记载</h4>
+                    <p class="text-gray-600 mb-4">《水经注》中记载了许多古代桥梁的情况，包括：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>黄河上的桥梁：如蒲津桥、河阳桥等</li>
+                        <li>长江上的桥梁：如西陵峡中的铁索桥等</li>
+                        <li>淮河上的桥梁：如淮桥等</li>
+                        <li>其他河流上的桥梁：如洛水、渭水、泗水等河流上的桥梁</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">记载特点</h4>
+                    <p class="text-gray-600 mb-4">《水经注》中关于桥梁的记载具有以下特点：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>详细记载了桥梁的位置、结构、历史等信息</li>
+                        <li>结合了地理、历史、文化等多方面的内容</li>
+                        <li>文字优美，具有很高的文学价值</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史价值</h4>
+                    <p class="text-gray-600">《水经注》是研究中国古代地理、历史、文化的重要资料，其中关于桥梁的记载，为我们了解古代桥梁的分布、结构、历史等提供了宝贵的资料。</p>
+                `
+            }
+        };
+        
+        // 显示古籍详细信息
+        function showBookDetail(bookId) {
+            const modal = document.getElementById('book-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            const book = bookDetails[bookId];
+            if (book) {
+                modalTitle.textContent = book.title;
+                modalContent.innerHTML = book.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            const modal = document.getElementById('book-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 点击模态框外部关闭
+        document.getElementById('book-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

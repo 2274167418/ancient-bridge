@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国古代桥梁成就 | 中华优秀传统文化系列之六</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS 动画 -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+        :root {
+            --primary: #92400e;
+            --primary-light: #b45309;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
+            url('image/主页桥.jpg') center/cover no-repeat;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 16px auto 0;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+<!-- 导航栏 -->
+<nav class="bg-white shadow-md fixed w-full z-50">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-bridge text-3xl text-amber-800"></i>
+                <span class="text-2xl font-bold text-gray-800">中国古代桥梁</span>
+            </div>
+
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                <a href="achievements.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+                <a href="figures.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+                <a href="books.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">古建专著</a>
+                <a href="heritage.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+            </div>
+
+            <!-- 移动端菜单按钮 -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-800 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden pb-4">
+            <a href="index.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">首页</a>
+            <a href="achievements.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+            <a href="figures.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+            <a href="books.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">古建专著</a>
+            <a href="heritage.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">文化传承</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 英雄区 -->
+<header class="hero-bg h-[80vh] flex items-center justify-center text-white text-center">
+    <div class="container mx-auto px-4" data-aos="fade-up">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">中国古代桥梁成就</h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">
+            中华优秀传统文化系列之六 · 古代建筑成就专题（1911年以前）
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#explore" class="btn-primary px-8 py-3 rounded-full font-medium text-lg">开始探索</a>
+            <a href="#intro" class="border-2 border-white px-8 py-3 rounded-full font-medium text-lg hover:bg-white hover:text-gray-800 transition duration-300">了解更多</a>
+        </div>
+    </div>
+</header>
+
+<!-- 项目简介 -->
+<section id="intro" class="py-20 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="section-title text-3xl font-bold text-center mb-12" data-aos="fade-up">项目简介</h2>
+        <p class="text-gray-700 leading-relaxed text-center text-lg mb-6" data-aos="fade-up" data-aos-delay="100">
+            本专题围绕<strong>中国古代桥梁（1911年以前）</strong>，从四大维度系统展示中国古代桥梁的工程智慧与文明价值，
+            全面呈现中华优秀传统文化中古代建筑的辉煌成就。
+        </p>
+        <div class="grid md:grid-cols-2 gap-8 mt-12">
+            <div class="bg-amber-50 p-6 rounded-lg" data-aos="fade-right">
+                <i class="fas fa-archway text-amber-800 text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">千年匠造</h3>
+                <p class="text-gray-700">从隋代赵州桥到宋代洛阳桥，中国古代桥梁技术领先世界千年，是东方营造智慧的巅峰之作。</p>
+            </div>
+            <div class="bg-amber-50 p-6 rounded-lg" data-aos="fade-left">
+                <i class="fas fa-book-open text-amber-800 text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">文化传承</h3>
+                <p class="text-gray-700">桥梁不仅是交通工程，更是中华文明的精神符号，承载着跨越、沟通、和合的民族精神。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 四大板块入口 -->
+<section id="explore" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="section-title text-3xl font-bold text-center mb-16" data-aos="fade-up">四大主题板块</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- 科学成就 -->
+            <a href="achievements.html" class="card-hover bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-48 bg-amber-100 relative overflow-hidden">
+                    <img src="image/桥2.jpeg" alt="科学成就" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                        <h3 class="text-2xl font-bold text-white p-6">科学成就</h3>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4">梳理古代桥梁的技术突破、工程智慧、自然科学应用，展现中国古代桥梁的科学价值。</p>
+                    <div class="inline-flex items-center text-amber-800 font-medium">
+                        进入详情 <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 杰出人物 -->
+            <a href="figures.html" class="card-hover bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-48 bg-amber-100 relative overflow-hidden">
+                    <img src="image/caixiang.jpg" alt="杰出人物" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                        <h3 class="text-2xl font-bold text-white p-6">杰出人物</h3>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4">介绍中国古代桥梁相关的科学家、工匠、设计者及其精神，传承工匠精神。</p>
+                    <div class="inline-flex items-center text-amber-800 font-medium">
+                        进入详情 <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 古建专著 -->
+            <a href="books.html" class="card-hover bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                <div class="h-48 bg-amber-100 relative overflow-hidden">
+                    <img src="image/营造法式.png" alt="古建专著" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                        <h3 class="text-2xl font-bold text-white p-6">古建专著</h3>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4">整理记载古代桥梁的经典著作、文献价值，解读古代桥梁的营造规范与技术传承。</p>
+                    <div class="inline-flex items-center text-amber-800 font-medium">
+                        进入详情 <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 文化传承 -->
+            <a href="heritage.html" class="card-hover bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                <div class="h-48 bg-amber-100 relative overflow-hidden">
+                    <img src="image/桥3.jpeg" alt="文化传承" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                        <h3 class="text-2xl font-bold text-white p-6">文化传承</h3>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4">解读古代桥梁的文化内涵、历史意义、文明传承，展现桥梁作为文化符号的价值。</p>
+                    <div class="inline-flex items-center text-amber-800 font-medium">
+                        进入详情 <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 代表桥梁展示 -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="section-title text-3xl font-bold text-center mb-16" data-aos="fade-up">中国古代名桥代表</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <img src="image/桥3.jpeg" alt="赵州桥" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-amber-800 mb-2">赵州桥</h3>
+                    <p class="text-gray-600 mb-2">隋代 · 李春主持建造</p>
+                    <p class="text-gray-700">世界现存最早、保存最完整的敞肩石拱桥，开创了中国古代桥梁的新纪元。</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <img src="image/洛阳桥.jpg" alt="洛阳桥" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-amber-800 mb-2">洛阳桥</h3>
+                    <p class="text-gray-600 mb-2">北宋 · 蔡襄主持建造</p>
+                    <p class="text-gray-700">首创筏形基础与种蛎固基技术，解决了江海交汇处的建桥难题。</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                <img src="image/卢沟桥.jpg" alt="卢沟桥" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-amber-800 mb-2">卢沟桥</h3>
+                    <p class="text-gray-600 mb-2">金代 · 古代工匠建造</p>
+                    <p class="text-gray-700">北京现存最古老的石造联拱桥，以精美的石狮雕刻闻名于世。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="bg-amber-900 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="text-center">
+            <h3 class="text-2xl font-bold mb-4">中国古代桥梁成就</h3>
+            <p class="opacity-80 mb-6">中华优秀传统文化系列之六 · 古代建筑成就专题</p>
+            <p class="text-sm opacity-70">
+                &copy; 2026 中国古代桥梁文化展示平台 | 严格遵循大赛要求（1911年以前，不含庙宇、宝塔）
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 初始化AOS动画
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+    });
+
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+    });
+</script>
+
+</body>
+</html>

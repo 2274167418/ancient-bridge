@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文化传承 - 中国古代桥梁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #CD853F;
+            --dark-color: #3E2723;
+            --light-color: #F5F5DC;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 16px auto 0;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6D3511;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #C19A6B;
+            transform: translateY(-2px);
+        }
+        
+        .heritage-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .heritage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .heritage-card img {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .culture-card {
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .culture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .protection-card {
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .protection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bridge-water text-3xl text-amber-800"></i>
+                    <span class="text-2xl font-bold text-gray-800">中国古代桥梁</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                    <a href="achievements.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+                    <a href="figures.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+                    <a href="books.html" class="nav-link text-gray-800 hover:text-amber-800 font-medium">古籍专著</a>
+                    <a href="heritage.html" class="nav-link text-amber-800 font-medium">文化传承</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">首页</a>
+                <a href="achievements.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">科学成就</a>
+                <a href="figures.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">杰出人物</a>
+                <a href="books.html" class="block py-2 text-gray-800 hover:text-amber-800 font-medium">古籍专著</a>
+                <a href="heritage.html" class="block py-2 text-amber-800 font-medium">文化传承</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="py-24 bg-amber-50">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-4" data-aos="fade-up">中国古代桥梁的文化传承</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">探索中国古代桥梁的文化内涵、保护现状和传承发展</p>
+        </div>
+    </section>
+
+    <!-- 文化遗产 -->
+    <section class="py-16 bg-white" id="文化遗产">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">桥梁文化遗产</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- 赵州桥 -->
+                <div class="heritage-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="image/桥3.jpeg" alt="赵州桥" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">赵州桥</h3>
+                        <p class="text-gray-500 mb-4">世界文化遗产 · 全国重点文物保护单位</p>
+                        <p class="text-gray-600 mb-4">赵州桥，又名安济桥，位于河北省赵县洨河上，是世界上现存最早的敞肩石拱桥，被誉为"天下第一桥"。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">始建于隋朝大业年间</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showHeritageDetail('zhaozhouqiao')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 洛阳桥 -->
+                <div class="heritage-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="image/洛阳桥.jpg" alt="洛阳桥" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">洛阳桥</h3>
+                        <p class="text-gray-500 mb-4">全国重点文物保护单位</p>
+                        <p class="text-gray-600 mb-4">洛阳桥，又名万安桥，位于福建省泉州市洛阳江上，是中国古代第一座海港大石桥，以"筏形基础"和"种蛎固基"技术闻名。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">始建于北宋皇祐五年</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showHeritageDetail('luoyangqiao')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 卢沟桥 -->
+                <div class="heritage-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="image/卢沟桥.jpg" alt="卢沟桥" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-2">卢沟桥</h3>
+                        <p class="text-gray-500 mb-4">全国重点文物保护单位</p>
+                        <p class="text-gray-600 mb-4">卢沟桥，位于北京市丰台区永定河上，是北京市现存最古老的石拱桥，以精湛的雕刻艺术和重要的历史意义闻名。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">始建于金大定二十九年</span>
+                            <button class="btn-primary px-4 py-2 rounded-lg text-white" onclick="showHeritageDetail('lugouqiao')">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 更多文化遗产 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 广济桥 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-bridge-water text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">广济桥</h4>
+                    <p class="text-gray-500 text-center mb-2">广东潮州</p>
+                    <p class="text-gray-600 text-sm">世界上最早的启闭式桥梁，集梁桥、浮桥、拱桥于一体。</p>
+                </div>
+                
+                <!-- 安平桥 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-bridge-water text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">安平桥</h4>
+                    <p class="text-gray-500 text-center mb-2">福建晋江</p>
+                    <p class="text-gray-600 text-sm">中国古代最长的石梁桥，有"天下无桥长此桥"之称。</p>
+                </div>
+                
+                <!-- 泸定桥 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-bridge-water text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">泸定桥</h4>
+                    <p class="text-gray-500 text-center mb-2">四川泸定</p>
+                    <p class="text-gray-600 text-sm">著名的铁索桥，以其独特的建筑风格和重要的历史价值而闻名。</p>
+                </div>
+                
+                <!-- 十七孔桥 -->
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-24 h-24 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-bridge-water text-amber-800 text-4xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-amber-800 mb-2 text-center">十七孔桥</h4>
+                    <p class="text-gray-500 text-center mb-2">北京颐和园</p>
+                    <p class="text-gray-600 text-sm">颐和园中最大的桥梁，以精美的雕刻和优美的造型著称。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文化内涵 -->
+    <section class="py-16 bg-amber-50" id="文化内涵">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">桥梁文化内涵</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 实用价值 -->
+                <div class="culture-card p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-truck-loading text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">实用价值</h4>
+                    <p class="text-gray-800">桥梁是连接两岸的通道，为人们的出行和物资运输提供了便利。中国古代桥梁的建造，极大地促进了各地的经济文化交流。</p>
+                </div>
+                
+                <!-- 艺术价值 -->
+                <div class="culture-card p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-palette text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">艺术价值</h4>
+                    <p class="text-gray-800">中国古代桥梁不仅是实用的交通设施，也是精美的艺术品。桥梁的造型、雕刻、装饰等都体现了中国传统艺术的精髓。</p>
+                </div>
+                
+                <!-- 科技价值 -->
+                <div class="culture-card p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-microscope text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">科技价值</h4>
+                    <p class="text-gray-800">中国古代桥梁的建造蕴含着丰富的科学技术知识，如力学、材料学、水利学等。古代工匠的创新精神和精湛技艺，至今仍有重要的借鉴意义。</p>
+                </div>
+                
+                <!-- 文化象征 -->
+                <div class="culture-card p-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-handshake text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">文化象征</h4>
+                    <p class="text-gray-800">在中国文化中，桥梁常被视为连接、沟通、友谊的象征。"桥梁"一词也常被用来比喻连接不同文化、不同思想的纽带。</p>
+                </div>
+                
+                <!-- 文学艺术 -->
+                <div class="culture-card p-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-book text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">文学艺术</h4>
+                    <p class="text-gray-800">桥梁在中国文学艺术中占有重要地位。许多诗词、绘画、小说等都以桥梁为题材或背景，如"二十四桥明月夜"、《清明上河图》中的虹桥等。</p>
+                </div>
+                
+                <!-- 民俗文化 -->
+                <div class="culture-card p-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-amber-800 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">民俗文化</h4>
+                    <p class="text-gray-800">在中国许多地区，桥梁与当地的民俗文化密切相关。如桥会、桥祭、过桥习俗等，这些民俗活动丰富了人们的生活，传承了传统文化。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 保护与传承 -->
+    <section class="py-16 bg-white" id="保护与传承">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title" data-aos="fade-up">保护与传承</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- 保护现状 -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">保护现状</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-600 mb-4">中国古代桥梁作为重要的文化遗产，受到了国家和社会的高度重视。目前，主要的保护措施包括：</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>建立了完善的文物保护法律法规体系</li>
+                            <li>将重要的古代桥梁列为各级文物保护单位</li>
+                            <li>对古代桥梁进行定期的维修和保养</li>
+                            <li>开展古代桥梁的科学研究和保护技术创新</li>
+                            <li>加强对古代桥梁的宣传和教育，提高公众的保护意识</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 传承发展 -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">传承发展</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-600 mb-4">在保护的基础上，中国古代桥梁文化正在得到更好的传承和发展：</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>将古代桥梁技术与现代桥梁建设相结合</li>
+                            <li>开展古代桥梁文化的研究和宣传</li>
+                            <li>开发以古代桥梁为主题的旅游资源</li>
+                            <li>建立古代桥梁博物馆和展示中心</li>
+                            <li>加强国际合作，共同保护和传承桥梁文化</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 保护案例 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 赵州桥保护 -->
+                <div class="protection-card p-6" data-aos="fade-up" data-aos-delay="100">
+                    <h4 class="text-xl font-bold text-amber-800 mb-4">赵州桥保护案例</h4>
+                    <img src="image/桥3.jpeg" alt="赵州桥保护" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-gray-600 mb-4">赵州桥自建成以来，历经多次维修和保护。1961年，赵州桥被列为第一批全国重点文物保护单位。1991年，赵州桥被美国土木工程学会评为"国际土木工程里程碑"。2014年，赵州桥作为"中国大运河"的一部分，被列入《世界遗产名录》。</p>
+                    <p class="text-gray-600">近年来，有关部门采取了一系列措施加强对赵州桥的保护，如建立了赵州桥公园、赵州桥博物馆，开展了赵州桥的数字化保护等。</p>
+                </div>
+                
+                <!-- 洛阳桥保护 -->
+                <div class="protection-card p-6" data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="text-xl font-bold text-amber-800 mb-4">洛阳桥保护案例</h4>
+                    <img src="image/洛阳桥.jpg" alt="洛阳桥保护" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-gray-600 mb-4">洛阳桥自建成以来，也历经多次维修和保护。1988年，洛阳桥被列为第三批全国重点文物保护单位。2021年，洛阳桥作为"泉州：宋元中国的世界海洋商贸中心"的一部分，被列入《世界遗产名录》。</p>
+                    <p class="text-gray-600">为了保护洛阳桥，有关部门采取了一系列措施，如限制桥上车辆通行、定期对桥梁进行检测和维修、建立洛阳桥遗址公园等。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 参与保护 -->
+    <section class="py-16 bg-white" id="参与保护">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8 section-title" data-aos="fade-up">参与桥梁文化保护</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">中国古代桥梁是中华民族的宝贵财富，需要我们共同保护和传承。</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- 宣传教育 -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-bullhorn text-amber-800 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">宣传教育</h4>
+                    <p class="text-gray-600">积极宣传古代桥梁文化，提高公众的保护意识，让更多的人了解和关注古代桥梁。</p>
+                </div>
+                
+                <!-- 科学研究 -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-flask text-amber-800 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">科学研究</h4>
+                    <p class="text-gray-600">开展古代桥梁的科学研究，探索更好的保护方法和技术，为古代桥梁的保护提供科学依据。</p>
+                </div>
+                
+                <!-- 志愿服务 -->
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-hands-helping text-amber-800 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">志愿服务</h4>
+                    <p class="text-gray-600">参与古代桥梁保护的志愿服务活动，为古代桥梁的保护贡献自己的力量。</p>
+                </div>
+            </div>
+            
+            <button class="btn-primary px-8 py-3 rounded-lg text-white text-lg" data-aos="fade-up" data-aos-delay="400" onclick="showParticipationForm()">
+                我要参与保护
+            </button>
+        </div>
+    </section>
+
+    <!-- 文化遗产详细信息模态框 -->
+    <div id="heritage-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modal-title" class="text-2xl font-bold text-amber-800"></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="space-y-4">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 参与保护表单模态框 -->
+    <div id="participation-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg max-w-lg w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-amber-800">参与桥梁文化保护</h3>
+                <button onclick="closeParticipationForm()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <form id="participation-form" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-gray-700 mb-2">姓名</label>
+                    <input type="text" id="name" name="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-gray-700 mb-2">邮箱</label>
+                    <input type="email" id="email" name="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+                </div>
+                <div>
+                    <label for="phone" class="block text-gray-700 mb-2">电话</label>
+                    <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+                </div>
+                <div>
+                    <label for="interest" class="block text-gray-700 mb-2">感兴趣的领域</label>
+                    <select id="interest" name="interest" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required>
+                        <option value="">请选择</option>
+                        <option value="education">宣传教育</option>
+                        <option value="research">科学研究</option>
+                        <option value="volunteer">志愿服务</option>
+                        <option value="donation">捐赠支持</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="message" class="block text-gray-700 mb-2">留言</label>
+                    <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white text-lg">提交</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-bridge-water text-3xl text-amber-500"></i>
+                        <span class="text-2xl font-bold">中国古代桥梁</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">探索中华优秀传统文化中的桥梁智慧，感受古代建筑技术的卓越成就。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weixin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-500">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-amber-500">首页</a></li>
+                        <li><a href="achievements.html" class="text-gray-400 hover:text-amber-500">科学成就</a></li>
+                        <li><a href="figures.html" class="text-gray-400 hover:text-amber-500">杰出人物</a></li>
+                        <li><a href="books.html" class="text-gray-400 hover:text-amber-500">古籍专著</a></li>
+                        <li><a href="heritage.html" class="text-gray-400 hover:text-amber-500">文化传承</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">相关资源</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#文化遗产" class="text-gray-400 hover:text-amber-500">文化遗产</a></li>
+                        <li><a href="#文化内涵" class="text-gray-400 hover:text-amber-500">文化内涵</a></li>
+                        <li><a href="#保护与传承" class="text-gray-400 hover:text-amber-500">保护与传承</a></li>
+                        <li><a href="#参与保护" class="text-gray-400 hover:text-amber-500">参与桥梁保护</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">吉林省吉林市昌邑区翰林路77号</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">123-4567-8910</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-amber-500 mr-2"></i>
+                            <span class="text-gray-400">info@ancientbridges.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2026 中国古代桥梁. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化AOS动画
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 参与保护表单提交
+            const participationForm = document.getElementById('participation-form');
+            if (participationForm) {
+                participationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('感谢您的参与！我们会尽快与您联系。');
+                    closeParticipationForm();
+                });
+            }
+        });
+        
+        // 文化遗产详细信息
+        const heritageDetails = {
+            zhaozhouqiao: {
+                title: '赵州桥 - 天下第一桥',
+                content: `
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/08494a048f0ee54742b5dc86782adc02~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791271625&x-signature=GYdn%2BGrRsFvK1k9EeSdB1UDQoxM%3D" alt="赵州桥" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">基本信息</h4>
+                    <p class="text-gray-600 mb-4">赵州桥，又名安济桥，位于河北省赵县洨河上，是世界上现存最早的敞肩石拱桥，被誉为"天下第一桥"。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史沿革</h4>
+                    <p class="text-gray-600 mb-4">赵州桥由隋朝工匠李春设计建造，始建于隋朝大业年间（公元605-618年），距今已有1400多年的历史。</p>
+                    <p class="text-gray-600 mb-4">自建成以来，赵州桥历经多次维修和保护：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>宋朝嘉祐年间（1056-1063年）曾进行过一次较大规模的维修</li>
+                        <li>明朝嘉靖年间（1522-1566年）又进行了一次维修</li>
+                        <li>1955-1958年，国家对赵州桥进行了全面的修缮</li>
+                        <li>1961年，赵州桥被列为第一批全国重点文物保护单位</li>
+                        <li>1991年，赵州桥被美国土木工程学会评为"国际土木工程里程碑"</li>
+                        <li>2014年，赵州桥作为"中国大运河"的一部分，被列入《世界遗产名录》</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">建筑特点</h4>
+                    <p class="text-gray-600 mb-4">赵州桥全长64.4米，宽9.6米，主拱净跨37.02米，拱矢高7.23米。它的主要特点包括：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li><strong>敞肩拱结构</strong>：在主拱券的两肩上，各砌两个并列的小拱，既减轻了桥身自重，节省了材料，又便于排洪，增加了美观。</li>
+                        <li><strong>纵向并列砌筑法</strong>：采用28道拱券纵向并列砌筑，每道拱券都能独立支撑上面的重量，便于维修。</li>
+                        <li><strong>拱脚加深</strong>：拱脚部分深入岩层，增强了桥梁的稳定性。</li>
+                        <li><strong>桥面坡度</strong>：桥面坡度平缓，便于车马通行。</li>
+                        <li><strong>雕刻艺术</strong>：桥上的栏板、望柱等部位雕刻有精美的图案，如蛟龙、狮子、花卉等。</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史意义</h4>
+                    <p class="text-gray-600 mb-4">赵州桥是中国古代桥梁建筑的杰出代表，也是世界桥梁史上的瑰宝。它的建成，标志着中国古代桥梁建筑技术达到了当时世界的领先水平。</p>
+                    <p class="text-gray-600">赵州桥的敞肩拱结构，比欧洲同类桥早了1200多年，是中国古代劳动人民智慧的结晶，对世界桥梁建筑的发展产生了深远的影响。</p>
+                `
+            },
+            luoyangqiao: {
+                title: '洛阳桥 - 海上第一桥',
+                content: `
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1367291860759216152~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791271625&x-signature=m54%2FEu6qb83pUPTlsCPJKbSUffo%3D" alt="洛阳桥" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">基本信息</h4>
+                    <p class="text-gray-600 mb-4">洛阳桥，又名万安桥，位于福建省泉州市洛阳江上，是中国古代第一座海港大石桥，被誉为"海上第一桥"。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史沿革</h4>
+                    <p class="text-gray-600 mb-4">洛阳桥由北宋名臣蔡襄主持建造，始建于北宋皇祐五年（1053年），至嘉祐四年（1059年）建成，历时6年。</p>
+                    <p class="text-gray-600 mb-4">自建成以来，洛阳桥历经多次维修和保护：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>南宋绍兴八年（1138年）曾进行过一次维修</li>
+                        <li>明朝正统年间（1436-1449年）又进行了一次维修</li>
+                        <li>1932年，洛阳桥进行了一次较大规模的维修</li>
+                        <li>1962年，洛阳桥被列为福建省文物保护单位</li>
+                        <li>1988年，洛阳桥被列为第三批全国重点文物保护单位</li>
+                        <li>2021年，洛阳桥作为"泉州：宋元中国的世界海洋商贸中心"的一部分，被列入《世界遗产名录》</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">建筑特点</h4>
+                    <p class="text-gray-600 mb-4">洛阳桥原长1200米，宽5米，有46个桥墩，500个扶栏，28个石狮，7座石亭，9座石塔。它的主要特点包括：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li><strong>筏形基础</strong>：在水下抛填大块石，形成一道横跨江底的矮石堤，然后在上面建造桥墩，解决了在松软地基上建桥的难题。</li>
+                        <li><strong>种蛎固基</strong>：在桥墩上养殖牡蛎，利用牡蛎的贝壳附着力，将松散的石块胶结在一起，增强了桥墩的稳定性。</li>
+                        <li><strong>浮运架梁</strong>：利用潮水涨落，将石梁浮运到桥墩上，解决了大型石梁的安装问题。</li>
+                        <li><strong>尖形桥墩</strong>：桥墩的两端设计成尖形，减少了水流的冲击力。</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史意义</h4>
+                    <p class="text-gray-600 mb-4">洛阳桥是中国古代桥梁建筑的杰作，也是中国古代海洋工程技术的典范。它的建成，极大地促进了泉州港的繁荣和海上丝绸之路的发展。</p>
+                    <p class="text-gray-600">洛阳桥的"筏形基础"和"种蛎固基"技术，是中国古代桥梁建筑的重要创新，对后世的桥梁建设产生了深远的影响。</p>
+                `
+            },
+            lugouqiao: {
+                title: '卢沟桥 - 历史名桥',
+                content: `
+                    <img src="https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/2530000742a90f612bd~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791271625&x-signature=%2By%2BBCx%2FV6mq4fApd1herPI0MDas%3D" alt="卢沟桥" class="w-full h-64 object-cover rounded-lg mb-6">
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">基本信息</h4>
+                    <p class="text-gray-600 mb-4">卢沟桥，位于北京市丰台区永定河上，是北京市现存最古老的石拱桥，也是中国古代著名的桥梁之一。</p>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史沿革</h4>
+                    <p class="text-gray-600 mb-4">卢沟桥始建于金大定二十九年（1189年），至明昌三年（1192年）建成，历时3年。</p>
+                    <p class="text-gray-600 mb-4">自建成以来，卢沟桥历经多次维修和保护：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li>明朝正统年间（1436-1449年）曾进行过一次维修</li>
+                        <li>清朝康熙年间（1662-1722年）又进行了一次维修</li>
+                        <li>1961年，卢沟桥被列为第一批全国重点文物保护单位</li>
+                        <li>1985年，卢沟桥进行了一次全面的修缮</li>
+                        <li>1997年，卢沟桥历史博物馆正式开放</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">建筑特点</h4>
+                    <p class="text-gray-600 mb-4">卢沟桥全长266.5米，宽9.3米，有11个半圆形石拱，每个石拱长度不一，自16米至21.6米不等。它的主要特点包括：</p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+                        <li><strong>精湛的雕刻艺术</strong>：桥上的281根望柱上雕刻着形态各异的石狮，共有501个，是卢沟桥最著名的特色。</li>
+                        <li><strong>坚固的结构</strong>：卢沟桥的桥墩设计合理，能够有效地抵御洪水和地震的冲击。</li>
+                        <li><strong>优美的造型</strong>：卢沟桥的整体造型优美，与周围的自然环境和谐统一。</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-bold text-amber-800 mb-2">历史意义</h4>
+                    <p class="text-gray-600 mb-4">卢沟桥是中国古代桥梁建筑的杰出代表，也是中国历史文化的重要象征。它见证了中国历史的变迁，是中华民族宝贵的文化遗产。</p>
+                    <p class="text-gray-600">此外，卢沟桥的石狮雕刻艺术也是中国古代雕刻艺术的杰出代表，具有很高的艺术价值。</p>
+                `
+            }
+        };
+        
+        // 显示文化遗产详细信息
+        function showHeritageDetail(heritageId) {
+            const modal = document.getElementById('heritage-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            const heritage = heritageDetails[heritageId];
+            if (heritage) {
+                modalTitle.textContent = heritage.title;
+                modalContent.innerHTML = heritage.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // 关闭文化遗产模态框
+        function closeModal() {
+            const modal = document.getElementById('heritage-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 显示参与保护表单
+        function showParticipationForm() {
+            const modal = document.getElementById('participation-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 关闭参与保护表单
+        function closeParticipationForm() {
+            const modal = document.getElementById('participation-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 点击模态框外部关闭
+        document.getElementById('heritage-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        document.getElementById('participation-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeParticipationForm();
+            }
+        });
+    </script>
+</body>
+</html>
